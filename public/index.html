@@ -553,7 +553,18 @@
   </div>
 </section>
   
-  <p id="status">회사명을 입력한 뒤 검색 버튼을 눌러주세요.</p>
+  <p id="status" role="status" hidden></p>
+  <div id="explore">
+    <section>
+      <div class="section-heading"><h2>업권별 연봉정보</h2><a href="/industries">업권별 연봉정보 더 알아보기 →</a></div>
+      <div class="cards"><!-- industry cards --></div>
+    </section>
+    <section>
+      <div class="section-heading"><h2>기업그룹별 연봉정보</h2><a href="/groups">기업그룹별 연봉정보 더 알아보기 →</a></div>
+      <div class="cards"><!-- group cards --></div>
+    </section>
+  </div>
+  <div id="search-output" hidden>
   <button id="downloadButton" type="button" disabled>
     엑셀 다운로드
   </button>
@@ -573,6 +584,7 @@
   </div>
   <div id="pagination" class="pagination"></div>
 
+  </div>
   <section class="data-notice">
     <h3>데이터 이용 안내</h3>
     <p>
@@ -614,7 +626,24 @@ const companyAutocomplete = PayInsightAutocomplete.attach({
   input: companyInput, list: suggestions,
   onSelect: name => { selectedCompany = name; }
 });
-companyInput.addEventListener("input", () => { selectedCompany = null; });
+const explore = document.getElementById("explore");
+const output = document.getElementById("search-output");
+for (const section of ["industries","groups"]) fetch("/api/home-"+section).then(r=>r.ok?r.json():[]).then(items=>{
+  for (const item of items) {
+    const label=explore.querySelector('a[href="/'+section+'/'+CSS.escape(item.slug)+'"] span');
+    if(label && item.year) label.prepend(item.year+"년 "+item.count+"건 · ");
+  }
+}).catch(()=>{}); // Links remain usable without live counts.
+companyInput.addEventListener("input", () => {
+  selectedCompany = null;
+  if (!companyInput.value.trim()) {
+    ++searchRequest;
+    searchButton.disabled = false;
+    explore.hidden = false;
+    output.hidden = status.hidden = true;
+    currentResults = [];
+  }
+});
 
 function hideSuggestions() {
   companyAutocomplete.dismiss();
@@ -664,6 +693,9 @@ function addCell(row, value) {
 async function searchCompany() {
   const company = companyInput.value.trim();
   const requestId = ++searchRequest;
+  explore.hidden = !!company;
+  output.hidden = true;
+  status.hidden = false;
 
   hideSuggestions();
   results.replaceChildren();
@@ -706,6 +738,7 @@ downloadButton.disabled = data.length === 0;
       return;
     }
 
+    output.hidden = false;
     renderPage(1);
 
     status.textContent =
@@ -773,6 +806,7 @@ loadYears().then(() => {
     const year = initial.get("year");
     if (year) {
       if (![...yearFilter.options].some(option => option.value === year)) {
+        status.hidden = false;
         status.textContent = "요청한 연도의 자료를 확인할 수 없습니다. 연도를 다시 선택해주세요.";
         return;
       }

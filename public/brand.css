@@ -15,3 +15,29 @@
 .button:hover,.more-info-button:hover {background:#104e8b;color:#fff;text-decoration:none;}
 .site-header a:focus-visible,.button:focus-visible {outline:3px solid #e8a83e;outline-offset:4px;}
 @media(max-width:600px){.site-header{padding:18px;flex-direction:column;align-items:flex-start;}.site-header .site-nav{gap:14px;}}
+
+.site-header .site-nav {gap:9px}
+.site-nav a {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;color:white;background:#1766b2;border-radius:9px;white-space:nowrap;font-size:14px;transition:filter .15s}
+.site-nav a[href="/industries"] {background:#08776f}
+.site-nav a[href="/groups"] {background:#5752b3}
+.site-nav a:hover,.site-nav a[aria-current="page"] {text-decoration:none}
+.site-nav a:hover {filter:brightness(1.16)}
+.site-nav a[aria-current="page"] {box-shadow:inset 0 0 0 2px #fff}
+#explore section {margin:34px 0}
+#explore .section-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+#explore h2 {font-size:22px;margin:0;color:#182f45;letter-spacing:-.7px}
+#explore .section-heading a {font-size:14px;color:#1766a4;text-decoration:none;font-weight:600}
+#explore .section-heading a:hover {text-decoration:underline}
+#explore .cards {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#explore .card {display:flex;flex-direction:column;padding:24px;border:1px solid #d6e0e8;border-radius:12px;background:white;text-decoration:none;color:#182f45;line-height:1.8}
+#explore .card:hover {border-color:#1766a4}
+#explore .card p {font-size:14px;margin:10px 0 18px}
+#explore .card span {margin-top:auto;color:#1766a4}
+@media(max-width:800px){
+ .site-header {flex-direction:column;align-items:flex-start;padding:16px}
+ .site-header .site-nav {width:100%;gap:6px}
+ .site-nav a {flex:auto;padding:8px 4px;font-size:clamp(11px,3.4vw,14px)}
+ #explore .cards {grid-template-columns:1fr;gap:12px}
+ #explore .card {padding:19px}
+ #explore .section-heading {align-items:flex-start;flex-direction:column}
+}
