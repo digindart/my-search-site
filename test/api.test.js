@@ -25,7 +25,18 @@ test('homepage preserves company search and shows six featured cards',async()=>{
 test('unknown category returns 404 and sitemap covers all categories',async()=>{assert.equal((await fetch(base+'/rankings/no-such-group')).status,404);const xml=await(await fetch(base+'/sitemap.xml')).text();assert(xml.includes('/groups/hyundai-motor'));assert(xml.includes('/methodology'));});
 
  test('autocomplete endpoint is available to the main search page',async()=>{const res=await fetch(base+'/api/suggest?company='+encodeURIComponent('삼성'));assert.equal(res.status,200);assert.deepEqual(await res.json(),['삼성전자']);});
- test('groups have a separate directory and canonical detail pages',async()=>{const listing=await(await fetch(base+'/groups')).text();assert.equal((listing.match(/<a class="card"/g)||[]).length,20);assert.equal(listing.match(/2025년 \d+건 · 보수 정보 보기 →/g)?.length,20);assert(listing.includes('2025년 1건 · 보수 정보 보기 →'));assert(!listing.includes('고액보수 정보 보기'));assert(listing.includes('/groups/hyundai'));assert(listing.includes('/groups/hyundai-motor'));assert(!listing.includes('/groups/securities'));const html=await(await fetch(base+'/groups/samsung')).text();assert(html.includes('canonical" href="https://salaryinsight.co.kr/groups/samsung'));assert(html.includes('홍길동'));});
+test('directory includes 15 and above in descending order without changing tie order',()=>{
+ const {groupIndex}=require('../lib/group-pages');
+ const counts=new Map([['samsung',15],['hyundai',14],['sk',31],['lg',15]].map(([slug,count])=>[slug,{year:2025,count}]));
+ const listing=groupIndex(counts);
+ assert.deepEqual([...listing.matchAll(/class="card" href="\/groups\/([^"]+)"/g)].map(m=>m[1]),['sk','samsung','lg']);
+ assert.equal(listing.match(/2025년 15건 · 보수 정보 보기 →/g)?.length,2);
+ assert(!listing.includes('고액보수 정보 보기'));
+});
+test('low-count groups retain canonical detail pages',async()=>{
+ const listing=await(await fetch(base+'/groups')).text();
+ assert(!listing.includes('href="/groups/samsung"'));
+ const html=await(await fetch(base+'/groups/samsung')).text();assert(html.includes('canonical" href="https://salaryinsight.co.kr/groups/samsung'));assert(html.includes('홍길동'));});
  test('legacy group links preserve year when redirecting to separate group pages',async()=>{const res=await fetch(base+'/rankings/samsung?year=2024',{redirect:'manual'});assert.equal(res.status,301);assert.equal(res.headers.get('location'),'/groups/samsung?year=2024');});
 
 test('company and group headers use the same brand markup and button styles',async()=>{const {siteHeader}=require('../lib/brand');const home=await(await fetch(base)).text();const group=await(await fetch(base+'/groups/samsung')).text();assert(home.includes(siteHeader('search')));assert(group.includes(siteHeader('groups')));for(const html of [home,group])assert(html.includes('/brand.css'));assert(home.includes('link.className = "button more-info-button"'));const css=await(await fetch(base+'/brand.css')).text();assert(css.includes('.button,.more-info-button'));});
@@ -35,10 +46,10 @@ test('selected company exact mode does not include other matching companies',asy
 test('partial company search escapes wildcard characters as literals',async()=>{const result=await(await fetch(base+'/api/search?company='+encodeURIComponent('삼성%'))).json();assert.equal(result.length,0);assert.equal(calls.at(-1).params[0],'%삼성!%%');});
 
 test('LG, Shinsegae, Hanjin, GS and CJ pages expose only their configured companies',async()=>{for(const [slug,company] of [['lg','LG전자'],['shinsegae','신세계'],['hanjin','한진'],['gs','GS'],['cj','CJ']]){const response=await fetch(base+'/groups/'+slug);const html=await response.text();assert.equal(response.status,200);assert(html.includes('href="https://salaryinsight.co.kr/groups/'+slug));assert(html.includes('<td>'+company+'</td>'));assert(!html.includes('<td>삼성전자</td>'));}const xml=await(await fetch(base+'/sitemap.xml')).text();for(const slug of ['lg','shinsegae','hanjin','gs','cj'])assert(xml.includes('/groups/'+slug));const home=await(await fetch(base)).text();assert(home.includes('href="/groups">기업그룹별 정보</a>'));});
-test('additional groups have scoped pages, directory cards and sitemap entries',async()=>{
+test('low-count groups retain scoped pages and sitemap entries',async()=>{
  const listing=await(await fetch(base+'/groups')).text(),xml=await(await fetch(base+'/sitemap.xml')).text();
  for(const [slug,company] of [['kakao','카카오'],['doosan','두산'],['dl','DL'],['hyosung','효성'],['harim','하림'],['jungheung','대우건설'],['posco','POSCO홀딩스'],['celltrion','셀트리온'],['naver','NAVER']]){
-  assert(listing.includes('/groups/'+slug));assert(xml.includes('/groups/'+slug));
+  assert(!listing.includes('/groups/'+slug));assert(xml.includes('/groups/'+slug));
   const res=await fetch(base+'/groups/'+slug),html=await res.text();assert.equal(res.status,200);assert(!html.includes('<td>삼성전자</td>'));
   if(company)assert(html.includes('<td>'+company+'</td>'));else {assert(html.includes('자료가 아직 없습니다'));assert(html.includes('noindex,follow'));}
  }
