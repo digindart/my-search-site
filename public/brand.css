@@ -68,3 +68,8 @@
  .site-header .site-nav a[href="/"][aria-current="page"]{grid-column:1/-1}
  .site-header .site-nav a[href="/"][aria-current="page"] ~ a:last-child{grid-column:auto}
 }
+.company-shortcuts{display:flex;gap:9px;flex-wrap:wrap}
+.company-shortcuts a,#results td:first-child a{color:#105988;font-weight:650}
+.company-shortcuts a{padding:10px 16px;border:1px solid #c8dae7;background:white;border-radius:9px;text-decoration:none}
+.company-shortcuts a:hover{border-color:#1766b2;background:#eef6ff}
+@media(max-width:560px){.company-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.company-shortcuts a{text-align:center;padding:11px 3px}}

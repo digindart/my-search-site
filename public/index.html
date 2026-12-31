@@ -555,6 +555,10 @@
   
   <p id="status" role="status" hidden></p>
   <div id="explore">
+    <section class="company-browse">
+      <div class="section-heading"><h2>기업별 연봉정보</h2><a href="/companies">전체 기업 보기 →</a></div>
+      <div class="company-shortcuts"><!-- company links --></div>
+    </section>
     <a class="ranking-entry" href="/ranking"><div><h2>대한민국 연봉 랭킹</h2>
       <span>연도별·업종별 고액보수 순위와 분포를 비교해 보세요.</span></div>
       <b>TOP 100 보기 →</b></a>
@@ -822,6 +826,24 @@ loadYears().then(() => {
   }
 });
 
+let companyLinks;
+function linkCompanies() {
+  companyLinks ||= fetch('/api/company-links').then(response => {
+    if (!response.ok) throw new Error('Company links unavailable');
+    return response.json();
+  });
+  companyLinks.then(links => {
+    for (const row of results.rows) {
+      const code = links[row.cells[1].textContent + '/' + row.cells[0].textContent];
+      if (!/^\d{8}$/.test(code)) continue;
+      const a = document.createElement('a');
+      a.href = '/company/' + code + '#year-' + row.cells[1].textContent;
+      a.textContent = row.cells[0].textContent;
+      row.cells[0].replaceChildren(a);
+    }
+  }).catch(() => { companyLinks = null; });
+}
+
 function renderPage(page) {
   const totalPages = Math.ceil(currentResults.length / PAGE_SIZE);
 
@@ -862,6 +884,7 @@ function renderPage(page) {
     results.appendChild(row);
   }
 
+  linkCompanies();
   renderPagination(totalPages);
 }
 

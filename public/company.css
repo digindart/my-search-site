@@ -1,0 +1,64 @@
+body{background:#f5f8fb;line-height:1.65;color:#12334f}
+main,footer{word-break:keep-all;overflow-wrap:anywhere}
+.crumb,.buttons,.line,form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.crumb{color:#7994a9;margin-bottom:26px;font-size:14px}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+.line{justify-content:space-between}
+.meta{font-weight:700;color:#08776f;letter-spacing:.4px;font-size:14px}
+h1{font-size:clamp(26px,3vw,39px);margin:8px 0 10px}
+h2{font-size:22px;letter-spacing:-.6px;margin:0 0 12px}
+p{margin:8px 0 12px;color:#415e76}
+small,.note,footer{font-size:14px;color:#536b80}
+.buttons a,button,input{padding:10px 15px;font-size:14px;border:1px solid #cbdbe7;border-radius:8px;background:#fff}
+.buttons a,button{font-weight:650}
+.buttons a:hover{background:#edf6ff;text-decoration:none}
+.buttons a[aria-current],button{color:white;background:#155e9d;cursor:pointer}
+.metrics,.history,.directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+.metrics div,.review,.period,.directory a,table{background:white;border:1px solid #d8e4ed;border-radius:13px}
+.metrics div,.review,.period,.directory a{padding:20px}
+.metrics div{color:#4e677d;font-size:14px}
+.metrics strong{display:block;color:#103855;font-size:clamp(18px,1.65vw,24px);margin-top:6px;letter-spacing:-.5px}
+.metrics div:nth-child(2){background:#103855;color:#cce3f5}
+.metrics div:nth-child(2) strong{color:white}
+section{margin:30px 0;scroll-margin-top:24px}
+.review{border-left:5px solid #12796d}
+.review h2{font-size:19px}
+.history{grid-template-columns:repeat(2,minmax(0,1fr))}
+.period>b{display:block;margin-bottom:14px}
+.bar{display:grid;align-items:center;grid-template-columns:46px 1fr 150px;gap:10px;font-size:14px;margin-top:7px}
+.bar i,.bar em{display:block;background:#eaf2f9;border-radius:4px;height:11px}
+.bar em{background:#246eb5}
+.bar:nth-of-type(2) em{background:#0e8277}
+.bar:nth-of-type(3) em{background:#7798b6}
+.bar strong{text-align:right}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;font-size:15px}
+td,th{vertical-align:middle;padding:14px}
+td strong{color:#155688}
+td:first-child b{color:#0b726b}
+tr:last-child td{border-bottom:none}
+.directory{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:24px}
+.directory a:hover{border-color:#155e9d;text-decoration:none}
+.directory small{display:block;margin-top:6px}
+input{flex:1;min-width:0}
+footer{margin-top:38px;border-top:1px solid #ccdce8}
+@media(max-width:960px){
+ .metrics,.directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .history{grid-template-columns:1fr}
+ table,tbody{display:block;border:0;background:transparent}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:5px;background:white;border:1px solid #dae4ed;padding:16px;border-radius:12px;margin-bottom:12px}
+ td{grid-column:2;border:none;padding:0;display:block}
+ td:first-child{grid-column:1;grid-row:1/4}
+ td:nth-child(2),td:nth-child(4){font-size:18px;font-weight:700}
+ td:nth-child(5):before{content:'전년 대비 순위 '}
+ td:last-child{margin-top:6px}
+}
+@media(max-width:540px){
+ .metrics{gap:8px}
+ .metrics div,.review,.period{padding:14px 10px}
+ .metrics strong{font-size:17px}
+ .directory{grid-template-columns:1fr}
+ .bar{grid-template-columns:31px 1fr 119px;gap:6px;font-size:13px}
+ .buttons a{padding:10px 12px}
+}
