@@ -41,3 +41,16 @@
  #explore .card {padding:19px}
  #explore .section-heading {align-items:flex-start;flex-direction:column}
 }
+.site-nav a[href="/ranking"] {background:#a84c20}
+#explore .ranking-entry {margin-top:26px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#102a43;color:#d2e6fb;border-radius:12px;text-decoration:none}
+#explore .ranking-entry h2 {color:#fff;margin-bottom:4px}
+.ranking-entry b {background:#fff;color:#0d4f85;padding:9px 16px;border-radius:8px}
+.ranking-entry:hover b {background:#daefff}
+@media(max-width:900px){
+ .site-header {flex-direction:column;align-items:flex-start}
+ .site-header .site-nav {width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:570px){
+ .site-header .site-nav {grid-template-columns:repeat(2,1fr)}
+ .site-nav a {font-size:14px}
+}

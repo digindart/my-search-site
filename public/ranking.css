@@ -1,0 +1,77 @@
+body{background:#f5f8fb;color:#102a43;line-height:1.55}
+main,footer{word-break:keep-all;overflow-wrap:anywhere}
+h1{margin:18px 0 10px}
+h2{letter-spacing:-.6px;margin:32px 0 14px}
+h2 small,.note,footer,.cardtop+p,small{color:#506a81;font-size:14px;font-weight:400}
+.trail,.pills{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:14px}
+.trail a,.pills a,.view,.more{text-decoration:none}
+.trail a:hover{text-decoration:underline}
+.pills{margin:22px 0}
+.pills a,.view,.more{background:white;border:1px solid #cbdcea;padding:10px 17px;border-radius:8px;font-weight:650}
+.pills a:hover,.pills a[aria-current],.more{background:#155e9d;color:white;border-color:#155e9d}
+.deck,.metrics,.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article,.metrics div,.insight,figure,table{background:white;border:1px solid #dae4ed;border-radius:14px}
+article,figure,.insight{display:flex;flex-direction:column;padding:22px;margin:0;min-width:0}
+article{box-shadow:0 4px 14px #183b5b06}
+.cardtop,.bar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cardtop h2,.insight h2{margin:0;font-size:21px}
+.cardtop span{letter-spacing:.8px;color:#097269;font-size:12px;font-weight:bold}
+.cardtop+p{margin:4px 0 12px}
+.person{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid #e8edf3;padding:14px 0;font-weight:650}
+.person:last-of-type{margin-bottom:12px}
+.person small{display:block;font-size:13px}
+.person strong,td strong{font-variant-numeric:tabular-nums;color:#0d558e}
+.place{display:inline-grid;place-items:center;height:28px;min-width:28px;border-radius:8px;color:#476178;font-size:14px}
+.medal{background:#fff1d5;color:#885209}
+.view{display:block;text-align:center;background:#eff6fd;border:none;margin-top:auto;font-size:14px}
+.view:hover{background:#dcebfa}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metrics div{padding:17px;color:#536b80;font-size:14px}
+.metrics strong{display:block;color:#102a43;font-size:clamp(17px,1.65vw,23px);margin-top:5px}
+.metrics div:nth-child(n+5) strong{color:#08756e}
+.insight{margin:22px 0;border-left:4px solid #1766b2}
+.insight p{margin:8px 0 0}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;width:100%;min-width:0}
+table td,table th{padding:14px 10px;vertical-align:middle;white-space:normal;font-size:14px;text-align:left}
+td:last-child,.more{white-space:nowrap}
+.more{display:inline-block;padding:7px 10px}
+.pages{justify-content:center}
+.plots{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure:first-child{grid-row:span 3}
+figcaption{font-size:18px;font-weight:700;margin-bottom:10px}
+.bar{margin-top:12px;font-size:14px}
+.bar b{white-space:nowrap}
+.track,.track i{display:block;background:#e8eff6;border-radius:5px;height:9px;margin-top:5px}
+.track i{background:#1e6eac}
+figure:nth-child(even) i{background:#0a8379}
+footer{margin-top:40px;border-top:1px solid #ccdce8}
+@media(max-width:1050px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ table,tbody{display:block;border:0;background:transparent}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px 10px;background:white;border:1px solid #dae4ed;padding:16px;border-radius:12px;margin-bottom:12px}
+ table td{grid-column:2;border:none;padding:0;display:block}
+ td:first-child{grid-column:1;grid-row:1/4}
+ td:nth-child(2),td:nth-child(5){font-size:18px}
+ td:nth-child(4),td:nth-child(6){color:#506a81}
+ td:nth-child(6):before{content:'전년 대비 '}
+ td:last-child{margin-top:6px;white-space:normal}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ .deck,.plots{grid-template-columns:minmax(0,1fr)}
+ article,figure,.insight{padding:16px}
+ .person{font-size:14px;grid-template-columns:28px minmax(0,1fr) minmax(0,auto)}
+ .metrics div{padding:12px}
+ .pills a{padding:9px 13px}
+ .lead{font-size:16px}
+ h2 small{display:block}
+ .bar>div:first-child{flex-wrap:wrap}
+}
+
+.movement{font-weight:700;white-space:nowrap}
+.movement.up{color:#b53832}
+.movement.down{color:#155e9d}
+.movement.same{color:#476178}
+.movement+small{display:block;font-size:12px;white-space:nowrap}
+@media(max-width:900px){.movement+small{display:inline-block;margin-left:6px}}
