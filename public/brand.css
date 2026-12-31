@@ -54,3 +54,17 @@
  .site-header .site-nav {grid-template-columns:repeat(2,1fr)}
  .site-nav a {font-size:14px}
 }
+.site-nav a[href="/insights/industry"]{background:#126376}
+#explore .insight-entry{margin-top:12px;background:#e1f2f2;color:#285463;border:1px solid #b3d8d9}
+#explore .insight-entry h2{color:#10485a}
+@media(max-width:1050px){
+ .site-header{align-items:stretch;flex-direction:column}
+ .site-header .site-nav{display:grid;width:100%;grid-template-columns:repeat(5,1fr)}
+ .site-header .site-nav a{padding:9px 4px}
+}
+@media(max-width:690px){
+ .site-header .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-header .site-nav a:last-child{grid-column:1/-1}
+ .site-header .site-nav a[href="/"][aria-current="page"]{grid-column:1/-1}
+ .site-header .site-nav a[href="/"][aria-current="page"] ~ a:last-child{grid-column:auto}
+}
