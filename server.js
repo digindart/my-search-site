@@ -40,7 +40,22 @@ app.get('/api/search',asyncRoute(async(req,res)=>{
  const [rows]=await database().execute(sql,params);res.json(rows.map(row=>({...row,review_required:needsReview(row)})));
 }));
 app.get('/api/years',asyncRoute(async(req,res)=>{const [rows]=await database().query('SELECT DISTINCT fiscal_year FROM salary_data ORDER BY fiscal_year DESC');res.json(rows.map(r=>r.fiscal_year));}));
-app.get('/groups',(req,res)=>res.send(groupIndex()));
+let groupCounts, refreshCounts;
+async function groupSummary(){
+ if(groupCounts?.until>Date.now())return groupCounts.items;
+ if(!refreshCounts){
+  refreshCounts=Promise.all(groups.map(async group=>{
+   const {year,rows}=await categoryData(group);
+   return [group.slug,{year,count:rows.length}];
+  })).then(entries=>{
+   const items=new Map(entries);
+   groupCounts={items,until:Date.now()+300000};
+   return items;
+  }).finally(()=>{refreshCounts=null;});
+ }
+ return refreshCounts;
+}
+app.get('/groups',asyncRoute(async(req,res)=>res.send(groupIndex(await groupSummary()))));
 app.get('/groups/:slug',asyncRoute(async(req,res)=>{
  const category=groups.find(c=>c.slug===req.params.slug);if(!category)return res.status(404).send('그룹 페이지를 찾을 수 없습니다.');
  return renderCategory(category,req,res,'/groups');
